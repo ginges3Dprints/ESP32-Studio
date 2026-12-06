@@ -1,6 +1,6 @@
 # ESP32 Studio
 
-[![Latest release](https://img.shields.io/github/v/release/YOUR_GITHUB_USER/esp32-studio)](https://github.com/YOUR_GITHUB_USER/esp32-studio/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/ginges3Dprints/ESP32-Studio)](https://github.com/ginges3Dprints/ESP32-Studio/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)
 
@@ -27,7 +27,7 @@
 
 ## Download and install
 
-1. Open the [latest release](https://github.com/YOUR_GITHUB_USER/esp32-studio/releases/latest) and download `ESP32-Studio-Setup-x.y.z.exe`.
+1. Open the [latest release](https://github.com/ginges3Dprints/ESP32-Studio/releases/latest) and download `ESP32-Studio-Setup-x.y.z.exe`.
 2. Run it and follow the steps. No administrator rights are needed.
 3. Start **ESP32 Studio**. The first launch installs ESP32 board support automatically, which needs an internet connection and takes a few minutes.
 
@@ -120,7 +120,7 @@ To build the Windows installer, double-click `build-installer.bat` or run `npm r
 
 ## Contributing
 
-Bug reports and ideas are welcome. Please use the [issue forms](https://github.com/YOUR_GITHUB_USER/esp32-studio/issues/new/choose) and see [CONTRIBUTING.md](CONTRIBUTING.md). Pin data lives in `renderer/pinout.js`. A correction with a datasheet link is a great first contribution.
+Bug reports and ideas are welcome. Please use the [issue forms](https://github.com/ginges3Dprints/ESP32-Studio/issues/new/choose) and see [CONTRIBUTING.md](CONTRIBUTING.md). Pin data lives in `renderer/pinout.js`. A correction with a datasheet link is a great first contribution.
 
 ## License and credits
 
