@@ -1,0 +1,49 @@
+{
+  "name": "esp32-studio",
+  "productName": "ESP32 Studio",
+  "version": "0.2.0",
+  "description": "A custom desktop IDE for ESP32 boards",
+  "author": "ginges3Dprints",
+  "license": "MIT",
+  "homepage": "https://github.com/ginges3Dprints/ESP32-Studio",
+  "repository": { "type": "git", "url": "https://github.com/ginges3Dprints/ESP32-Studio.git" },
+  "bugs": { "url": "https://github.com/ginges3Dprints/ESP32-Studio/issues" },
+  "keywords": ["esp32", "arduino", "ide", "electron", "arduino-cli"],
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "prepare-cli": "node scripts/fetch-arduino-cli.js",
+    "dist": "npm run prepare-cli && electron-builder --win --x64 --publish never"
+  },
+  "dependencies": {
+    "monaco-editor": "^0.52.0",
+    "serialport": "^12.0.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.esp32studio.app",
+    "productName": "ESP32 Studio",
+    "asar": false,
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": [
+      "main.js", "preload.js", "tools.js", "app-config.json", "build/icon.png", "renderer/**/*",
+      "node_modules/**/*",
+      "!node_modules/monaco-editor/{esm,dev,min-maps}/**",
+      "!node_modules/**/*.map"
+    ],
+    "extraResources": [{ "from": "resources/bin", "to": "bin" }],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ESP32 Studio",
+      "artifactName": "ESP32-Studio-Setup-${version}.exe"
+    }
+  }
+}

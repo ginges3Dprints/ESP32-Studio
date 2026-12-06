@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-theme="solder">
+<head>
+<meta charset="utf-8">
+<title>ESP32 Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="titlebar">
+  <span class="brand">ESP32 Studio</span>
+  <span id="fileLabel"></span>
+</header>
+<div id="progress"><div id="progressBar"></div></div>
+
+<div id="app">
+  <nav id="activity" aria-label="Panels">
+    <button data-act="home" title="Start page">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3zM9 21v-6h6v6"/></svg>
+    </button>
+    <button data-act="board" title="Board and port (Ctrl+B)">
+      <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+    </button>
+    <button data-act="libs" title="Library manager">
+      <svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 5.5l3.8-1 3 14.5-3.8 1z"/></svg>
+    </button>
+    <button data-act="pins" title="Pinout viewer">
+      <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1"/><path d="M6 8V4M10 8V4M14 8V4M18 8V4M6 16v4M10 16v4M14 16v4M18 16v4"/></svg>
+    </button>
+    <button data-act="out" title="Output and problems (Ctrl+J)">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 10l3 2-3 2M13 15h4"/></svg>
+    </button>
+    <button data-act="serial" title="Serial monitor">
+      <svg viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M7 8h10v4a5 5 0 0 1-10 0zM12 17v5"/></svg>
+    </button>
+    <button data-act="signal" title="Signal and memory panel">
+      <svg viewBox="0 0 24 24"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg>
+    </button>
+    <button data-act="tools" title="Tools: crash decoder, flash tools, partitions, history">
+      <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+    </button>
+    <span class="spacer"></span>
+    <button data-act="settings" title="Settings">
+      <svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+    </button>
+  </nav>
+
+  <aside id="rail">
+    <div class="inner">
+     <div id="viewBoard">
+      <label for="boardInput">Board</label>
+      <input id="boardInput" list="boardList" placeholder="Search boards" autocomplete="off">
+      <datalist id="boardList"></datalist>
+      <div id="boardOpts"></div>
+      <label for="portSel">Port</label>
+      <div class="row">
+        <select id="portSel"></select>
+        <button id="refreshPorts" class="ghost" title="Rescan ports">Rescan</button>
+      </div>
+      <button id="scanNet" class="ghost small wide" title="Looks for boards running ArduinoOTA on your network">Scan network for wireless boards</button>
+      <div id="otaRow" hidden>
+        <label for="otaPw">Wireless upload password (if set)</label>
+        <input id="otaPw" type="password" autocomplete="off">
+      </div>
+      <button id="btnSetup" class="ghost wide" title="Installs ESP32 board support. Needed once.">First-time setup</button>
+      <div class="group">
+        <label class="check"><input type="checkbox" id="autoLibs"> Install missing libraries automatically</label>
+        <label class="check"><input type="checkbox" id="autoSerial"> Open serial monitor after upload</label>
+      </div>
+     </div>
+     <div id="viewLibs">
+      <h2>Libraries</h2>
+      <div class="libtabs">
+        <button class="libtab on" data-t="installed">Installed</button>
+        <button class="libtab" data-t="browse">Browse</button>
+      </div>
+      <input id="libFilter" placeholder="Filter installed libraries">
+      <div id="libSearchRow" class="row" hidden>
+        <input id="libQ" placeholder="Search the library index">
+        <button id="libGo">Search</button>
+      </div>
+      <div class="libtools">
+        <button id="libIndex" class="ghost small">Refresh index</button>
+        <button id="libUpAll" class="ghost small">Update all</button>
+      </div>
+      <div id="libList"></div>
+     </div>
+    </div>
+  </aside>
+  <div class="split v" id="splitL"></div>
+
+  <main id="center">
+    <div id="tabsbar">
+      <div id="tabs"></div>
+      <button id="newTab" class="ghost icon" title="New file (Ctrl+N)">+</button>
+      <span class="spacer"></span>
+      <button id="btnOpen" class="ghost">Open</button>
+      <button id="btnSave" class="ghost">Save</button>
+      <button id="btnVerify">Verify</button>
+      <button id="btnUpload" class="primary">Upload</button>
+    </div>
+    <div id="editorWrap">
+      <div id="editor"></div>
+      <div id="welcome"></div>
+      <div id="pinout"></div>
+      <div id="setupBanner" hidden>
+        <span>ESP32 support is not installed yet.</span>
+        <button id="bannerSetup" class="primary small">Install ESP32 support</button>
+      </div>
+    </div>
+    <div class="split h" id="splitB"></div>
+    <div id="bottom">
+      <div class="btabs">
+        <button class="btab on" data-t="out">Output</button>
+        <button class="btab" data-t="prob">Problems <span id="probCount" class="badge" hidden>0</span></button>
+        <button class="btab" data-t="ser">Serial</button>
+        <span class="spacer"></span>
+        <button id="btnClearOut" class="ghost small">Clear</button>
+      </div>
+      <div id="out" class="pane on"></div>
+      <div id="prob" class="pane"></div>
+      <div id="ser" class="pane">
+        <div class="sertools">
+          <select id="baud">
+            <option>9600</option><option>57600</option><option selected>115200</option><option>230400</option><option>460800</option><option>921600</option>
+          </select>
+          <button id="btnConnect">Connect</button>
+          <input id="serFilter" placeholder="Filter lines">
+          <label class="check"><input type="checkbox" id="optTs"> Timestamps</label>
+          <label class="check"><input type="checkbox" id="optScroll"> Auto-scroll</label>
+          <button id="btnReset" class="ghost small" title="Resets the board using the RTS line">Reset board</button>
+          <label class="check"><input type="checkbox" id="optReco"> Auto-reconnect</label>
+          <button id="btnSaveSer" class="ghost small">Save log</button>
+          <button id="btnClearSer" class="ghost small">Clear</button>
+        </div>
+        <div id="serOut"><div id="serPartial"></div></div>
+        <div class="serbar">
+          <input id="serIn" placeholder="Type a message and press Enter to send">
+          <select id="eol">
+            <option value="nl">Newline</option><option value="none">No line ending</option><option value="crlf">CR + LF</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="split v" id="splitR"></div>
+  <aside id="side">
+    <div class="inner">
+      <h2>Signal</h2>
+      <canvas id="plot"></canvas>
+      <div id="legend"></div>
+      <h2>Memory</h2>
+      <div id="mem"><p class="muted">Verify a sketch to see how much flash and RAM it uses.</p></div>
+      <h2>Flash usage by part</h2>
+      <div id="usage"><p class="muted">Verify a sketch to see which libraries take the most space.</p></div>
+    </div>
+  </aside>
+</div>
+
+<footer id="statusbar">
+  <span id="sbBoard">No board</span>
+  <span id="sbPort"></span>
+  <span id="sbSerial"></span>
+  <span class="spacer"></span>
+  <span id="sbBuild"></span>
+  <span id="sbPos"></span>
+</footer>
+
+<div id="toasts"></div>
+<div id="overlay" hidden><div id="modalBox" tabindex="-1"></div></div>
+<div id="palette" hidden>
+  <div class="pbox">
+    <input id="pIn" placeholder="Type a command">
+    <ul id="pList"></ul>
+  </div>
+</div>
+
+<script src="../node_modules/monaco-editor/min/vs/loader.js"></script>
+<script src="pinout.js"></script>
+<script src="arduino-api.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

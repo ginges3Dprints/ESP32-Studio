@@ -1,0 +1,36 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open a sketch\n2. Click Verify\n3. ..."
+  - type: input
+    id: version
+    attributes:
+      label: ESP32 Studio version
+      description: Shown in Settings.
+  - type: input
+    id: board
+    attributes:
+      label: Board
+      placeholder: ESP32 Dev Module, LOLIN C3 Mini, ...
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+  - type: textarea
+    id: log
+    attributes:
+      label: Output tab text
+      description: Copy the relevant text from the Output tab.
+      render: text
